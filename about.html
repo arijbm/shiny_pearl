@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="icon" href="../projet_final/images/logo.png" type="image/png">
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-family: 'Roboto',sans-serif;
+        }
+        body{
+            background-color:#ecc4d1;
+        }
+        .heading{
+            width: 90%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            margin: 20px auto;
+        }
+        .heading h1{
+            font-size: 50px;
+            color: rgb(121, 52, 75);
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .heading h1::after{
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            display: block;
+            margin: 0 auto;
+            background-color: #cd8cb9;
+        }
+        .heading p{
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 35px;
+        }
+        .container{
+            width: 90%;
+            margin: 0 auto;
+            padding: 10px 20px;
+        }
+        .about{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-img{
+            flex: 1;
+            margin-right: 40px;
+            overflow: hidden;
+        }
+        .about-img img{
+            max-width: 100%;
+            height: auto;
+            display: block;
+            transition: 0.5s ease;
+        }
+        .about-img:hover img{
+            transform: scale(1.2);
+        }
+        .content{
+            flex: 1;
+        }
+        .content h2{
+            font-size: 23px;
+            margin-bottom: 15px;
+            color: rgb(121, 52, 75);
+        }
+        .content p{
+            font-size: 18px;
+            line-height: 1.5;
+            color: #666;
+        }
+        .content .more{
+            display: inline-block;
+            padding: 10px 20px;
+            color: #9b2968;
+            font-size: 19px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 15px;
+            transition: 0.3s ease;
+        }
+        .content .more:hover{
+            background-color: #b0afe1;
+        }
+        a{
+            color: #9b2968;
+            text-decoration: none;
+        }
+        @media screen and (max-width:768px){
+            .heading{
+                padding: 0px 20px;
+            }
+            .heading h1{
+                font-size: 36px;
+            }
+            .heading p{
+                font-size: 17px;
+                margin-bottom: 0px;
+            }
+            .about{
+                padding: 20px;
+                flex-direction: column;
+            }
+            .about-img{
+                margin-right: 0px;
+                margin-bottom: 20px;
+            }
+            .content p{
+                padding: 0px;
+                font-size: 16px;
+            }
+            .content .more{
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="heading">
+            <h1>About Us</h1>
+            <p>Welcome to Shiny Pearl, where fashion meets functionality. Founded in 2020, our brand was born out of a passion for creating high-quality, stylish bags that cater to the diverse needs of modern life. Whether you're a professional, a student, a traveler, or someone who simply appreciates the art of fine craftsmanship, our collections offer something for everyone.</p>
+        </div>
+        
+    </header>
+    <main>
+        <div class="container">
+            <section class="about">
+                <div class="about-img">
+                    <img src="../projet_final/images/about.webp" alt="">
+                </div>
+                <div class="content">
+                    <h2>Shiny Pearl</h2>
+                    <p>At Shiny Pearl, we believe that a bag is more than just an accessory; it's a statement of personal style and a reflection of one's lifestyle. Our design philosophy revolves around the perfect blend of aesthetics and practicality. Each bag is meticulously crafted from premium materials, ensuring durability and timeless appeal. From sleek, minimalist designs to bold, eye-catching patterns, our range caters to all tastes and preferences.
+                        <br>Thank you for choosing Shiny Pearl. We invite you to explore our collections and discover the perfect bag that complements your unique style and meets your everyday needs. Join us on our journey as we continue to innovate, inspire, and create bags that make a difference.
+                        <br>Discover the allure of Shiny Pearl and elevate your wardrobe with handbags that exude confidence and grace. Join us in celebrating the artistry of modern femininity, one handbag at a time.
+                    </p>
+                    <a href="#about" class="more">more</a>
+                </div>
+            </section>
+        </div>
+         <a href="home.html">Home</a>
+    </main>
+</body>
+</html>
