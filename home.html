@@ -3,154 +3,416 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shiny Pearl</title>
-  <link rel="icon" href="../projet_final/images/logo.png" type="image/png">
+  <meta name="description" content="Shiny Pearl - Premium bags collection. Discover our summer styles and classic bags for every occasion.">
+  <title>Shiny Pearl - Premium Bags Collection</title>
+  <link rel="icon" href="images/logo.jpeg" type="image/jpeg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #b56b77;
+      --secondary-color: #6e2c3a;
+      --light-color: #ecc4d1;
+      --text-color: #333;
+      --white: #fff;
+      --shadow: 0 4px 12px rgba(0,0,0,0.1);
+      --transition: all 0.3s ease;
+    }
 
- <style>
     * {
       padding: 0;
       margin: 0;
       box-sizing: border-box;
     }
+
     body {
       font-family: 'Arial', sans-serif;
       line-height: 1.6;
       background-color: #fafafa;
-      color: #333;
+      color: var(--text-color);
+      overflow-x: hidden;
     }
+
+    /* Loading Animation */
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--white);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+
+    .loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid var(--light-color);
+      border-top: 5px solid var(--primary-color);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
     header {
-      background: #f3e6e8;
+      background: var(--white);
       padding: 1em 0;
       position: sticky;
       top: 0;
       z-index: 999;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
     }
+
+    header.scrolled {
+      padding: 0.7em 0;
+    }
+
     header .container {
-      width: 80%;
+      width: 90%;
+      max-width: 1200px;
       margin: auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    header img {
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo img {
       height: 70px;
       border-radius: 8px;
+      transition: var(--transition);
     }
+
+    .logo:hover img {
+      transform: scale(1.05);
+    }
+
     nav ul {
       list-style: none;
       display: flex;
     }
+
     nav ul li {
       margin-left: 2em;
     }
+
     nav ul li a {
-      color: #b56b77;
+      color: var(--primary-color);
       text-decoration: none;
       font-weight: bold;
-      transition: 0.3s;
+      transition: var(--transition);
+      position: relative;
+      padding: 5px 0;
     }
+
     nav ul li a:hover,
     nav ul li a.active {
-      color: #6e2c3a;
+      color: var(--secondary-color);
     }
-    .content {
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--secondary-color);
+      transition: var(--transition);
+    }
+
+    nav ul li a:hover::after,
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    .cart-icon {
+      position: relative;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--secondary-color);
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: var(--transition);
+    }
+
+    .cart-icon:hover .cart-count {
+      transform: scale(1.1);
+    }
+
+    .hero {
       height: 90vh;
-      background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)),
-                  url("../projet_final/images/background1.png") no-repeat center center/cover;
+      background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)),
+                  url("images/background1.png") no-repeat center center/cover;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       padding: 20px;
+      position: relative;
+      overflow: hidden;
     }
-    .content h1 {
-      color: #6e2c3a;
-      font-size: 50px;
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, rgba(236,196,209,0.3), rgba(181,107,119,0.2));
+      z-index: 1;
+    }
+
+    .hero h1, .hero h3, .hero .btn {
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .hero h1 {
+      color: var(--secondary-color);
+      font-size: 3.5rem;
       margin-bottom: 10px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+      animation-delay: 0.3s;
     }
-    .content h3 {
-      padding-bottom: 15px;
-      color: #b56b77;
-      font-size: 20px;
+
+    .hero h3 {
+      padding-bottom: 25px;
+      color: var(--primary-color);
+      font-size: 1.5rem;
+      font-weight: 400;
+      animation-delay: 0.6s;
     }
-    .content button {
+
+    .hero .btn {
+      animation-delay: 0.9s;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn {
       border-radius: 25px;
       color: white;
       padding: 14px 40px;
-      background-color: #b56b77;
+      background-color: var(--primary-color);
       font-size: 16px;
       border: none;
       cursor: pointer;
-      transition: 0.3s;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
     }
-    .content button:hover {
-      background-color: #6e2c3a;
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: var(--transition);
     }
-    .feature {
+
+    .btn:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .section-title {
       text-align: center;
-      padding: 60px 20px;
+      padding: 60px 20px 30px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
-    .feature h2 {
-      color: #6e2c3a;
+
+    .section-title.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
-    .feature p {
+
+    .section-title h2 {
+      color: var(--secondary-color);
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .section-title p {
       color: #777;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
     }
-    .feature .new {
+
+    .products {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 20px;
-      margin-top: 20px;
+      gap: 25px;
+      padding: 0 20px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
     }
-    .box {
+
+    .product-card {
       text-align: center;
       padding: 20px;
       border: 1px solid #eee;
       border-radius: 12px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-      width: 220px;
-      transition: transform 0.3s ease;
-      background: #fff;
+      box-shadow: var(--shadow);
+      width: 250px;
+      transition: var(--transition);
+      background: var(--white);
+      position: relative;
+      opacity: 0;
+      transform: translateY(20px);
     }
-    .box:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+
+    .product-card.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
-    .box img {
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
       width: 100%;
+      height: 200px;
+      object-fit: cover;
       border-radius: 10px;
+      margin-bottom: 15px;
+      transition: var(--transition);
     }
-    .des {
+
+    .product-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .product-info {
       margin-top: 10px;
       text-align: center;
     }
-    .des h6 {
-      color: #b56b77;
-      font-size: 14px;
-      margin-bottom: 5px;
+
+    .product-info h3 {
+      color: var(--primary-color);
+      font-size: 16px;
+      margin-bottom: 8px;
+      font-weight: 600;
     }
+
+    .rating {
+      margin: 8px 0;
+    }
+
     .rating i {
-      font-size: 12px;
+      font-size: 14px;
       color: rgb(243, 181, 25);
+      margin: 0 1px;
     }
-    .des h4 {
-      margin-top: 7px;
-      font-size: 15px;
+
+    .price {
+      margin-top: 10px;
+      font-size: 18px;
       font-weight: 700;
-      color: #6e2c3a;
+      color: var(--secondary-color);
     }
-    .content1 {
+
+    .add-to-cart {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      margin: 15px auto 0;
+    }
+
+    .add-to-cart:hover {
+      background: var(--secondary-color);
+      transform: scale(1.1);
+    }
+
+    .add-to-cart.added {
+      background: #4CAF50;
+      animation: pulse 0.5s;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .promo-section {
       display: flex;
       flex-wrap: wrap;
-      margin: 40px 0;
-      gap: 20px;
+      margin: 40px 20px;
+      gap: 25px;
+      justify-content: center;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
     }
-    .deal-box {
+
+    .promo-card {
       flex: 1;
       min-width: 300px;
+      max-width: 500px;
       height: 350px;
       background-size: cover;
       background-position: center;
@@ -158,288 +420,593 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      color: #fff;
+      color: var(--white);
       text-align: center;
-      padding: 20px;
+      padding: 30px;
       border-radius: 12px;
       position: relative;
       overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
-    .deal-box::after {
+
+    .promo-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .promo-card::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: rgba(0,0,0,0.4);
+      background: rgba(0,0,0,0.5);
       border-radius: 12px;
+      transition: var(--transition);
     }
-    .deal-box h4,
-    .deal-box h2,
-    .deal-box span,
-    .deal-box button {
+
+    .promo-card:hover::after {
+      background: rgba(0,0,0,0.3);
+    }
+
+    .promo-card h4,
+    .promo-card h2,
+    .promo-card span,
+    .promo-card .btn {
       position: relative;
       z-index: 2;
     }
-    .deal-box h2 {
-      font-size: 28px;
-      margin: 10px 0;
+
+    .promo-card h2 {
+      font-size: 2rem;
+      margin: 15px 0;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
     }
-    .deal-box button {
-      margin-top: 15px;
-      font-size: 14px;
-      padding: 10px 20px;
-      background-color: #b56b77;
-      border: none;
-      color: white;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: 0.3s;
+
+    .promo-card span {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
     }
-    .deal-box button:hover {
-      background: #6e2c3a;
+
+    .promo-card .btn {
+      margin-top: 10px;
     }
-    .box2 {
-      background-image: url("../projet_final/images/new8.webp");
+
+    .promo-1 {
+      background-image: url("images/new8.webp");
     }
-    .box3 {
-      background-image: url("../projet_final/images/new6.webp");
+
+    .promo-2 {
+      background-image: url("images/new6.webp");
     }
+
     footer {
-      background: #f3e6e8;
-      padding: 40px 20px;
+      background: var(--white);
+      padding: 50px 20px;
       display: flex;
       justify-content: space-around;
-      align-items: center;
+      align-items: flex-start;
       flex-wrap: wrap;
       color: #555;
+      margin-top: 60px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
     }
-    footer div {
+
+    .footer-section {
       text-align: center;
-      margin: 10px;
+      margin: 15px;
+      min-width: 200px;
     }
-    footer i {
-      font-size: 20px;
+
+    .footer-section i {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+
+    .footer-section h3 {
       margin-bottom: 10px;
-      color: #b56b77;
+      color: var(--secondary-color);
+      font-size: 1.2rem;
     }
-    footer h3 {
-      margin-bottom: 5px;
-      color: #6e2c3a;
+
+    .footer-section p {
+      color: #666;
     }
-    footer p {
-      color: #444;
+
+    .copyright {
+      width: 100%;
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: var(--transition);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 100;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: var(--secondary-color);
+      transform: translateY(-5px);
+    }
+
+    @media (max-width: 768px) {
+      header .container {
+        flex-direction: column;
+        padding: 10px 0;
+      }
+
+      .logo {
+        margin-bottom: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav ul li {
+        margin: 0 10px 10px;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero h3 {
+        font-size: 1.2rem;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .product-card {
+        width: 220px;
+      }
+
+      .promo-card {
+        height: 300px;
+      }
+
+      .promo-card h2 {
+        font-size: 1.7rem;
+      }
+      
+      .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero h3 {
+        font-size: 1rem;
+      }
+
+      .section-title h2 {
+        font-size: 1.7rem;
+      }
+
+      .product-card {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .promo-card {
+        height: 250px;
+        padding: 20px;
+      }
+
+      .promo-card h2 {
+        font-size: 1.5rem;
+      }
     }
   </style>
 </head>
 <body>
-<header>
+  <!-- Loading Screen -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <header id="header">
     <div class="container">
-      <img src="../projet_final/images/logo.jpeg" alt="Shiny Pearl Logo">
+      <a href="home.html" class="logo">
+        <img src="images/logo.jpeg" alt="Shiny Pearl Logo">
+      </a>
       <nav>
         <ul>
-          <li><a class="active" href="../projet_final/home.html">Home</a></li>
-          <li><a href="../projet_final/about.html">About</a></li>
-          <li><a href="../projet_final/account.html">Account</a></li>
-          <li><a href="../projet_final/contact.html">Contact</a></li>
-          <li><a href="index.html"><i class="fas fa-shopping-bag"></i></a></li>
+          <li><a class="active" href="home.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="account.html">Account</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="payment.html" class="cart-icon">
+              <i class="fas fa-shopping-bag"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
-  <section class="content">
+
+  <section class="hero">
     <h1>Summer Style</h1>
-    <h3>Bags for Summer</h3>
-    <button>Shop Now</button>
+    <h3>Elevate Your Look with Our Premium Bag Collection</h3>
+    <a href="#new-arrivals" class="btn">Shop Now</a>
   </section>
+
   <main>
-    <section class="feature">
-      <h2>New Bags</h2>
-      <p>Summer Collection New Modern Bags</p>
-      <div class="new">
-        <div class="box">
-          <img src="../projet_final/images/sac1.webp" alt="">
-          <div class="des">
-            <h6>Sac À Bandoulière</h6>
+    <section id="new-arrivals">
+      <div class="section-title">
+        <h2>New Arrivals</h2>
+        <p>Discover our latest summer collection of modern and stylish bags</p>
+      </div>
+      <div class="products">
+        <div class="product-card">
+          <img src="images/sac1.webp" alt="Beige Shoulder Bag">
+          <div class="product-info">
+            <h3>Shoulder Bag</h3>
             <div class="rating">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
               <i class="fas fa-star"></i>
             </div>
-            <h4>79DT</h4>
-            <a href="#"><i class="fas fa-shopping-cart cart"></i></a>
+            <div class="price">79 DT</div>
+            <button class="add-to-cart" data-product="Beige Shoulder Bag" data-price="79">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
           </div>
         </div>
-        <div class="box">
-          <img src="../projet_final/images/sac6.webp" alt="">
-          <div class="des">
-            <h6>Sac De Soirée</h6>
+        
+        <div class="product-card">
+          <img src="images/sac6.webp" alt="Evening Bag">
+          <div class="product-info">
+            <h3>Evening Bag</h3>
             <div class="rating">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
               <i class="fas fa-star"></i>
             </div>
-            <h4>89DT</h4>
-            <a href="#"><i class="fas fa-shopping-cart cart"></i></a>
+            <div class="price">89 DT</div>
+            <button class="add-to-cart" data-product="Evening Bag" data-price="89">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
           </div>
         </div>
-                <div class="box">
-                    <img src="../projet_final/images/sac2.webp" alt="">
-                    <div class="des">
-                    <h6>Sac À Bandoulière</h6>
-                    <div class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h4>79DT</h4>
-                    <a href="#"><i class="fas fa-shopping-cart cart"></i></a>
-                </div>
-                </div>
-                <div class="box">
-                    <img src="../projet_final/images/sac4.webp" alt="">
-                    <div class="des">
-                    <h6>Sac À Bandoulière</h6>
-                    <div class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h4>65DT</h4>
-                    <a href="#"><i class="fas fa-shopping-cart cart"></i></a>
-                </div>
-                </div>
-                <div class="box">
-                    <img src="../projet_final/images/sacc.avif" alt="">
-                    <div class="des">
-                    <h6>Sac À Bandoulière</h6>
-                    <div class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h4>95DT</h4>
-                    <a href="#"><i class="fas fa-shopping-cart cart"></i></a>
-                </div>
-                </div>
+        
+        <div class="product-card">
+          <img src="images/sac2.webp" alt="Green Shoulder Bag">
+          <div class="product-info">
+            <h3>Shoulder Bag</h3>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
             </div>
-        </section>
-        <section class="feature">
-            <h2>Classic Bags</h2>
-            <p>Our Bags are Unique</p>
-            <div class="new">
-                <div class="box">
-                    <img src="../projet_final/images/sac4.webp" alt="">
-                    <div class="des">
-                    <h6>Sac À Bandoulière</h6>
-                    <div class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h4>79DT</h4>
-                    <a href="#"><i class="fas fa-shopping-cart cart"></i></a>
-                </div>
-                </div>
-                <div class="box">
-                    <img src="../projet_final/images/sac5.webp" alt="">
-                    <div class="des">
-                    <h6>Sac De Soirée</h6>
-                    <div class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h4>89DT</h4>
-                    <a href="#"><i class="fas fa-shopping-cart cart"></i></a>
-                </div>
-                </div>
-                <div class="box">
-                    <img src="../projet_final/images/sac7.webp" alt="">
-                    <div class="des">
-                    <h6>Sac À Bandoulière</h6>
-                    <div class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h4>79DT</h4>
-                    <a href="#"><i class="fas fa-shopping-cart cart"></i></a>
-                </div>
-                </div>
-                <div class="box">
-                    <img src="../projet_final/images/sac8.webp" alt="">
-                    <div class="des">
-                    <h6>Sac À Bandoulière</h6>
-                    <div class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h4>65DT</h4>
-                    <a href="#"><i class="fas fa-shopping-cart cart"></i></a>
-                </div>
-                </div>
-                <div class="box">
-                    <img src="../projet_final/images/sac9.webp" alt="">
-                    <div class="des">
-                    <h6>Sac À Bandoulière</h6>
-                    <div class="rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h4>95DT</h4>
-                    <a href="#"><i class="fas fa-shopping-cart cart"></i></a>
-                </div>
-                </div>
+            <div class="price">79 DT</div>
+            <button class="add-to-cart" data-product="Green Shoulder Bag" data-price="79">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="product-card">
+          <img src="images/sac4.webp" alt="Black Shoulder Bag">
+          <div class="product-info">
+            <h3>Shoulder Bag</h3>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="price">65 DT</div>
+            <button class="add-to-cart" data-product="Black Shoulder Bag" data-price="65">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="product-card">
+          <img src="images/sacc.avif" alt="Designer Shoulder Bag">
+          <div class="product-info">
+            <h3>Designer Bag</h3>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="price">95 DT</div>
+            <button class="add-to-cart" data-product="Designer Shoulder Bag" data-price="95">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="content1">
-    <div class="deal-box box2">
-      <h4>Crazy Deals</h4>
-      <h2>Buy 1 Get 1 Free</h2>
-      <span>The Best Classic Bags is on sale at Shiny Pearl</span>
-      <button>Learn More</button>
-    </div>
-    <div class="deal-box box3">
-      <h4>Crazy Deals</h4>
-      <h2>New Collection</h2>
-      <span>New Bags at Shiny Pearl</span>
-      <button>Shop</button>
-    </div>
-  </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Classic Collection</h2>
+        <p>Timeless designs that never go out of style</p>
+      </div>
+      <div class="products">
+        <div class="product-card">
+          <img src="images/sac4.webp" alt="Classic Shoulder Bag">
+          <div class="product-info">
+            <h3>Classic Bag</h3>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="price">79 DT</div>
+            <button class="add-to-cart" data-product="Classic Shoulder Bag" data-price="79">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="product-card">
+          <img src="images/sac5.webp" alt="Elegant Evening Bag">
+          <div class="product-info">
+            <h3>Elegant Evening Bag</h3>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="price">89 DT</div>
+            <button class="add-to-cart" data-product="Elegant Evening Bag" data-price="89">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="product-card">
+          <img src="images/sac7.webp" alt="Modern Shoulder Bag">
+          <div class="product-info">
+            <h3>Modern Bag</h3>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="price">79 DT</div>
+            <button class="add-to-cart" data-product="Modern Shoulder Bag" data-price="79">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="product-card">
+          <img src="images/sac8.webp" alt="Casual Shoulder Bag">
+          <div class="product-info">
+            <h3>Casual Bag</h3>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="price">65 DT</div>
+            <button class="add-to-cart" data-product="Casual Shoulder Bag" data-price="65">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="product-card">
+          <img src="images/sac9.webp" alt="Premium Shoulder Bag">
+          <div class="product-info">
+            <h3>Premium Bag</h3>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="price">95 DT</div>
+            <button class="add-to-cart" data-product="Premium Shoulder Bag" data-price="95">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-section">
+      <div class="promo-card promo-1">
+        <h4>Special Offer</h4>
+        <h2>Buy 1 Get 1 Free</h2>
+        <span>The best classic bags are on sale at Shiny Pearl</span>
+        <a href="#new-arrivals" class="btn">Learn More</a>
+      </div>
+      <div class="promo-card promo-2">
+        <h4>New Collection</h4>
+        <h2>Summer 2023</h2>
+        <span>Discover our newest bag designs at Shiny Pearl</span>
+        <a href="#new-arrivals" class="btn">Shop Now</a>
+      </div>
+    </section>
   </main>
+
   <footer>
-    <div>
-      <i class="fas fa-phone contact-icon"></i>
+    <div class="footer-section">
+      <i class="fas fa-phone"></i>
       <h3>Phone</h3>
-      <p>+216123485</p>
+      <p>+216 20 714 934</p>
     </div>
-    <div>
-      <i class="fas fa-envelope contact-icon"></i>
+    <div class="footer-section">
+      <i class="fas fa-envelope"></i>
       <h3>Email</h3>
       <p>shiny_pearl@gmail.com</p>
     </div>
-    <div>
-      <i class="fas fa-map-marker-alt contact-icon"></i>
+    <div class="footer-section">
+      <i class="fas fa-map-marker-alt"></i>
       <h3>Address</h3>
-      <p>Monastir</p>
+      <p>Monastir, Tunisia</p>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2023 Shiny Pearl. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script>
+    // Enhanced cart functionality with localStorage
+    let cartCount = localStorage.getItem('shinyPearlCartCount') ? parseInt(localStorage.getItem('shinyPearlCartCount')) : 0;
+    const cartButtons = document.querySelectorAll('.add-to-cart');
+    const cartCountElement = document.querySelector('.cart-count');
+    
+    // Initialize cart count
+    cartCountElement.textContent = cartCount;
+    
+    cartButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const product = this.getAttribute('data-product');
+        const price = this.getAttribute('data-price');
+        
+        cartCount++;
+        cartCountElement.textContent = cartCount;
+        localStorage.setItem('shinyPearlCartCount', cartCount);
+        
+        // Animation feedback
+        this.classList.add('added');
+        setTimeout(() => {
+          this.classList.remove('added');
+        }, 500);
+        
+        // In a real application, you would add the product to a cart array
+        // and update localStorage or send to backend
+        console.log(`Added to cart: ${product} - ${price} DT`);
+        
+        // Show confirmation (optional)
+        // alert(`Added ${product} to cart!`);
+      });
+    });
+    
+    // Loading screen
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loading').classList.add('hidden');
+      }, 1000);
+    });
+    
+    // Scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    
+    // Observe elements for scroll animations
+    document.querySelectorAll('.section-title, .product-card, .promo-card').forEach(el => {
+      observer.observe(el);
+    });
+    
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+      
+      // Back to top button
+      const backToTop = document.getElementById('backToTop');
+      if (window.scrollY > 300) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    
+    // Back to top functionality
+    document.getElementById('backToTop').addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
 </body>
 </html>

@@ -3,126 +3,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us</title>
-    <link rel="icon" href="../projet_final/images/logo.png" type="image/png">
+    <meta name="description" content="Learn more about Shiny Pearl - where fashion meets functionality. Discover our story and passion for high-quality, stylish bags.">
+    <title>About Us - Shiny Pearl</title>
+    <link rel="icon" href="images/logo.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        *{
-            margin: 0px;
-            padding: 0px;
-            box-sizing: border-box;
-            font-family: 'Roboto',sans-serif;
+        /* Utiliser les styles CSS unifiés ici */
+        :root {
+          --primary-color: #b56b77;
+          --secondary-color: #6e2c3a;
+          --light-color: #ecc4d1;
+          --text-color: #333;
+          --white: #fff;
         }
-        body{
-            background-color:#ecc4d1;
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
         }
-        .heading{
+
+        body {
+          font-family: 'Arial', sans-serif;
+          line-height: 1.6;
+          color: var(--text-color);
+          background-color: var(--light-color);
+        }
+
+        .container {
+          width: 90%;
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+
+        header {
+          background: var(--white);
+          padding: 1em 0;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+        }
+
+        header .container {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .logo img {
+          height: 70px;
+          border-radius: 8px;
+        }
+
+        nav ul {
+          list-style: none;
+          display: flex;
+        }
+
+        nav ul li {
+          margin-left: 2em;
+        }
+
+        nav ul li a {
+          color: var(--primary-color);
+          text-decoration: none;
+          font-weight: bold;
+          transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+          color: var(--secondary-color);
+        }
+
+        .heading {
             width: 90%;
             display: flex;
             justify-content: center;
             align-items: center;
             flex-direction: column;
             text-align: center;
-            margin: 20px auto;
+            margin: 40px auto;
         }
-        .heading h1{
+
+        .heading h1 {
             font-size: 50px;
-            color: rgb(121, 52, 75);
+            color: var(--secondary-color);
             margin-bottom: 25px;
             position: relative;
         }
-        .heading h1::after{
+
+        .heading h1::after {
             content: "";
             position: absolute;
             width: 100%;
             height: 4px;
             display: block;
             margin: 0 auto;
-            background-color: #cd8cb9;
+            background-color: var(--primary-color);
+            bottom: -10px;
         }
-        .heading p{
+
+        .heading p {
             font-size: 18px;
             color: #666;
             margin-bottom: 35px;
+            max-width: 800px;
         }
-        .container{
-            width: 90%;
-            margin: 0 auto;
-            padding: 10px 20px;
-        }
-        .about{
+
+        .about {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
+            margin: 40px 0;
         }
-        .about-img{
+
+        .about-img {
             flex: 1;
             margin-right: 40px;
             overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
-        .about-img img{
+
+        .about-img img {
             max-width: 100%;
             height: auto;
             display: block;
             transition: 0.5s ease;
         }
-        .about-img:hover img{
-            transform: scale(1.2);
+
+        .about-img:hover img {
+            transform: scale(1.05);
         }
-        .content{
+
+        .content {
             flex: 1;
         }
-        .content h2{
-            font-size: 23px;
-            margin-bottom: 15px;
-            color: rgb(121, 52, 75);
+
+        .content h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
         }
-        .content p{
+
+        .content p {
             font-size: 18px;
-            line-height: 1.5;
+            line-height: 1.6;
             color: #666;
+            margin-bottom: 20px;
         }
-        .content .more{
-            display: inline-block;
-            padding: 10px 20px;
-            color: #9b2968;
-            font-size: 19px;
-            text-decoration: none;
-            border-radius: 25px;
-            margin-top: 15px;
-            transition: 0.3s ease;
+
+        .btn {
+          display: inline-block;
+          padding: 12px 24px;
+          background-color: var(--primary-color);
+          color: white;
+          border: none;
+          border-radius: 25px;
+          font-size: 16px;
+          cursor: pointer;
+          transition: 0.3s;
+          text-decoration: none;
+          text-align: center;
         }
-        .content .more:hover{
-            background-color: #b0afe1;
+
+        .btn:hover {
+          background-color: var(--secondary-color);
+          transform: translateY(-2px);
         }
-        a{
-            color: #9b2968;
-            text-decoration: none;
+
+        footer {
+          background: var(--white);
+          padding: 40px 20px;
+          margin-top: 60px;
+          display: flex;
+          justify-content: space-around;
+          align-items: center;
+          flex-wrap: wrap;
+          color: #555;
+          text-align: center;
         }
-        @media screen and (max-width:768px){
-            .heading{
+
+        footer div {
+          margin: 10px;
+        }
+
+        footer i {
+          font-size: 20px;
+          margin-bottom: 10px;
+          color: var(--primary-color);
+        }
+
+        footer h3 {
+          margin-bottom: 5px;
+          color: var(--secondary-color);
+        }
+
+        footer p {
+          color: #444;
+        }
+
+        @media screen and (max-width:768px) {
+            .heading {
                 padding: 0px 20px;
             }
-            .heading h1{
+
+            .heading h1 {
                 font-size: 36px;
             }
-            .heading p{
+
+            .heading p {
                 font-size: 17px;
                 margin-bottom: 0px;
             }
-            .about{
+
+            .about {
                 padding: 20px;
                 flex-direction: column;
             }
-            .about-img{
+
+            .about-img {
                 margin-right: 0px;
                 margin-bottom: 20px;
             }
-            .content p{
+
+            .content p {
                 padding: 0px;
-                font-size: 16px;
-            }
-            .content .more{
                 font-size: 16px;
             }
         }
@@ -130,29 +239,60 @@
 </head>
 <body>
     <header>
+        <div class="container">
+          <a href="home.html" class="logo">
+            <img src="images/logo.jpeg" alt="Shiny Pearl Logo">
+          </a>
+          <nav>
+            <ul>
+              <li><a href="home.html">Home</a></li>
+              <li><a class="active" href="about.html">About</a></li>
+              <li><a href="account.html">Account</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="payment.html" class="cart-icon"><i class="fas fa-shopping-bag"></i> <span class="cart-count">0</span></a></li>
+            </ul>
+          </nav>
+        </div>
+    </header>
+    
+    <main>
         <div class="heading">
             <h1>About Us</h1>
             <p>Welcome to Shiny Pearl, where fashion meets functionality. Founded in 2020, our brand was born out of a passion for creating high-quality, stylish bags that cater to the diverse needs of modern life. Whether you're a professional, a student, a traveler, or someone who simply appreciates the art of fine craftsmanship, our collections offer something for everyone.</p>
         </div>
         
-    </header>
-    <main>
         <div class="container">
             <section class="about">
                 <div class="about-img">
-                    <img src="../projet_final/images/about.webp" alt="">
+                    <img src="images/about.webp" alt="Shiny Pearl bags collection">
                 </div>
                 <div class="content">
-                    <h2>Shiny Pearl</h2>
-                    <p>At Shiny Pearl, we believe that a bag is more than just an accessory; it's a statement of personal style and a reflection of one's lifestyle. Our design philosophy revolves around the perfect blend of aesthetics and practicality. Each bag is meticulously crafted from premium materials, ensuring durability and timeless appeal. From sleek, minimalist designs to bold, eye-catching patterns, our range caters to all tastes and preferences.
-                        <br>Thank you for choosing Shiny Pearl. We invite you to explore our collections and discover the perfect bag that complements your unique style and meets your everyday needs. Join us on our journey as we continue to innovate, inspire, and create bags that make a difference.
-                        <br>Discover the allure of Shiny Pearl and elevate your wardrobe with handbags that exude confidence and grace. Join us in celebrating the artistry of modern femininity, one handbag at a time.
-                    </p>
-                    <a href="#about" class="more">more</a>
+                    <h2>Our Story</h2>
+                    <p>At Shiny Pearl, we believe that a bag is more than just an accessory; it's a statement of personal style and a reflection of one's lifestyle. Our design philosophy revolves around the perfect blend of aesthetics and practicality. Each bag is meticulously crafted from premium materials, ensuring durability and timeless appeal.</p>
+                    <p>From sleek, minimalist designs to bold, eye-catching patterns, our range caters to all tastes and preferences. We're committed to sustainability and ethical production practices, ensuring that our beautiful bags don't come at the cost of our planet or people.</p>
+                    <p>Thank you for choosing Shiny Pearl. We invite you to explore our collections and discover the perfect bag that complements your unique style and meets your everyday needs. Join us on our journey as we continue to innovate, inspire, and create bags that make a difference.</p>
+                    <a href="home.html" class="btn">Explore Collections</a>
                 </div>
             </section>
         </div>
-         <a href="home.html">Home</a>
     </main>
+    
+    <footer>
+        <div>
+            <i class="fas fa-phone contact-icon"></i>
+            <h3>Phone</h3>
+            <p>+216 20 714 934</p>
+        </div>
+        <div>
+            <i class="fas fa-envelope contact-icon"></i>
+            <h3>Email</h3>
+            <p>shiny_pearl@gmail.com</p>
+        </div>
+        <div>
+            <i class="fas fa-map-marker-alt contact-icon"></i>
+            <h3>Address</h3>
+            <p>Monastir, Tunisia</p>
+        </div>
+    </footer>
 </body>
 </html>

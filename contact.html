@@ -1,251 +1,478 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Contactez nous </title>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../projet_final/images/logo.png" type="image/png">
+    <meta name="description" content="Contact Shiny Pearl - Get in touch with us for inquiries, support, or feedback about our premium bag collections.">
+    <title>Contact Us - Shiny Pearl</title>
+    <link rel="icon" href="images/logo.jpeg" type="image/jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        @import url("");
-        *{
+        :root {
+            --primary-color: #b56b77;
+            --secondary-color: #6e2c3a;
+            --light-color: #ecc4d1;
+            --text-color: #333;
+            --white: #fff;
+        }
+
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
         }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
         header {
-        background: #ecc4d1;
-        padding: 1em 0;
-        position: sticky;
-        top: 0;
-        z-index: 999;
+            background: var(--white);
+            padding: 1em 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
+
         header .container {
-        width: 80%;
-        margin: auto;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        header img {
-        height: 70px;
-        border-radius: 8px;
+
+        .logo img {
+            height: 70px;
+            border-radius: 8px;
         }
+
         nav ul {
-        list-style: none;
-        display: flex;
+            list-style: none;
+            display: flex;
         }
+
         nav ul li {
-        margin-left: 2em;
+            margin-left: 2em;
         }
+
         nav ul li a {
-        color: #b56b77;
-        text-decoration: none;
-        font-weight: bold;
-        transition: 0.3s;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
         }
+
         nav ul li a:hover,
         nav ul li a.active {
-        color: #6e2c3a;
+            color: var(--secondary-color);
         }
-        .contact{
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact {
             position: relative;
             min-height: 100vh;
-            padding: 50px 100px;
+            padding: 80px 20px;
             display: flex;
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            background-color:#ecc4d1; 
-            background-size: cover;
-
         }
-        .contact .content{
+
+        .contact .content {
             max-width: 800px;
             text-align: center;
+            margin-bottom: 40px;
+        }
 
-        }
-        .contact .content h2{
+        .contact .content h2 {
             font-size: 36px;
-            font-weight: 500;
-            color: #fff;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
         }
-        .container{
+
+        .contact .content p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .contact-container {
             width: 100%;
+            max-width: 1200px;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             margin-top: 30px;
+            gap: 40px;
         }
-        .container .contactInfo{
-            width: 50%;
+
+        .contactInfo {
+            width: 45%;
             display: flex;
             flex-direction: column;
         }
-        .container .contactInfo .box{
+
+        .contactInfo .box {
             position: relative;
-            padding: 20px 0;
+            padding: 25px 0;
             display: flex;
+            align-items: flex-start;
         }
-        .container .contactInfo .box .icon{
+
+        .contactInfo .box .icon {
             min-width: 60px;
             height: 60px;
-            background: #fff;
+            background: var(--white);
             display: flex;
             justify-content: center;
             align-items: center;
             border-radius: 50%;
             font-size: 22px;
+            color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
-        .container .contactInfo .box .text{
+
+        .contactInfo .box .text {
             display: flex;
             margin-left: 20px;
             font-size: 16px;
-            color: #fff;
+            color: var(--text-color);
             flex-direction: column;
             font-weight: 300;
         }
-        .container .contactInfo .box .text h3{
-            font-weight: 500;
-            color: #a31d72;
-        }
-        .contactForm{
-            width: 40%;
-            padding: 40px;
-            background: #fff;
-        }
-        .contactForm h2{
-            font-size: 30px;
-            color: #333;
-            font-weight: 500;
 
+        .contactInfo .box .text h3 {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
         }
-        .contactForm .inputBox{
+
+        .contactForm {
+            width: 45%;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contactForm h2 {
+            font-size: 28px;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .contactForm .inputBox {
             position: relative;
             width: 100%;
-            margin-top: 10px;
+            margin-top: 20px;
         }
+
         .contactForm .inputBox input, 
-        .contactForm .inputBox textarea{
-            
+        .contactForm .inputBox textarea {
             width: 100%;
-            padding: 5px 0;
+            padding: 10px 0;
             font-size: 16px;
             margin: 10px 0;
             border: none;
-            border-bottom: 2px solid #333;
+            border-bottom: 2px solid #ddd;
             outline: none;
             resize: none;
+            transition: 0.3s;
         }
-        .contactForm .inputBox span{
+
+        .contactForm .inputBox input:focus, 
+        .contactForm .inputBox textarea:focus {
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .contactForm .inputBox span {
             position: absolute;
             left: 0;
-            padding: 5px 0;
+            padding: 10px 0;
             font-size: 16px;
             margin: 10px 0;
             pointer-events: none;
             transition: 0.5s;
             color: #666;
         }
-        .contactForm .inputBox input[type="submit"]{
-            width: 100px;
-            background: #a31d72;
-            color: #fff;
+
+        .contactForm .inputBox input:focus ~ span,
+        .contactForm .inputBox input:valid ~ span,
+        .contactForm .inputBox textarea:focus ~ span,
+        .contactForm .inputBox textarea:valid ~ span {
+            transform: translateY(-20px);
+            font-size: 12px;
+            color: var(--primary-color);
+        }
+
+        .contactForm .inputBox input[type="submit"] {
+            width: 120px;
+            background: var(--primary-color);
+            color: var(--white);
             border: none;
             cursor: pointer;
-            padding: 10px;
-            font-size: 18px;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: 0.3s;
+            margin-top: 10px;
         }
-        @media (max-width: 991px){
-            .contact{
-                padding: 50px;
+
+        .contactForm .inputBox input[type="submit"]:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: var(--white);
+            padding: 40px 20px;
+            margin-top: 60px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            color: #555;
+            text-align: center;
+        }
+
+        footer div {
+            margin: 10px;
+        }
+
+        footer i {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        footer h3 {
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+
+        footer p {
+            color: #444;
+        }
+
+        @media (max-width: 991px) {
+            .contact {
+                padding: 60px 20px;
             }
-            .container{
+            
+            .contact-container {
                 flex-direction: column;
+                align-items: center;
             }
-            .container .contactInfo{
+            
+            .contactInfo,
+            .contactForm {
+                width: 100%;
+                max-width: 500px;
+            }
+            
+            .contactInfo {
                 margin-bottom: 40px;
             }
-            .container .contactInfo,
-            .contactForm{
-                width: 100%;
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            header .container {
+                flex-direction: column;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .contactForm {
+                padding: 30px 20px;
             }
         }
     </style>
 </head>
 <body>
     <header>
-    <div class="container">
-      <img src="../projet_final/images/logo.jpeg" alt="Shiny Pearl Logo">
-      <nav>
-        <ul>
-          <li><a  href="../projet_final/home.html">Home</a></li>
-          <li><a href="../projet_final/about.html">About</a></li>
-          <li><a href="../projet_final/account.html">Account</a></li>
-          <li><a class="active" href="../projet_final/contact.html">Contact</a></li>
-          <li><a href="index.html"><i class="fas fa-shopping-bag"></i></a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+        <div class="container">
+            <a href="home.html" class="logo">
+                <img src="images/logo.jpeg" alt="Shiny Pearl Logo">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="account.html">Account</a></li>
+                    <li><a class="active" href="contact.html">Contact</a></li>
+                    <li><a href="payment.html" class="cart-icon"><i class="fas fa-shopping-bag"></i> <span class="cart-count">0</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
     <section class="contact">
         <div class="content">
             <h2>Contact Us</h2>
+            <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
         </div>
-        <div class="container">
+        <div class="contact-container">
             <div class="contactInfo">
                 <div class="box">
-                    <div class="icon"><i class='bx bx-map' >
-                       <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <div class="icon">
+                        <i class="fas fa-map-marker-alt"></i>
                     </div>
                     <div class="text">
                         <h3>Address</h3>
-                        <p>monastir Tunisia</p>
+                        <p>Monastir, Tunisia</p>
                     </div>
                 </div>
                 <div class="box">
-                    <div class="icon"><i class='bx bxs-phone' >
-                       <i class="fas fa-phone contact-icon"></i>
+                    <div class="icon">
+                        <i class="fas fa-phone"></i>
                     </div>
                     <div class="text">
                         <h3>Phone</h3>
-                        <p>+216-20714934</p>
+                        <p>+216 20 714 934</p>
                     </div>
                 </div>
-            
                 <div class="box">
-                    <div class="icon"><i class='bx bx-envelope' >
-                        <i class="fas fa-envelope contact-icon"></i>
+                    <div class="icon">
+                        <i class="fas fa-envelope"></i>
                     </div>
                     <div class="text">
                         <h3>Email</h3>
                         <p>shiny_pearl@gmail.com</p>
-                   </div>
+                    </div>
+                </div>
+                <div class="box">
+                    <div class="icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="text">
+                        <h3>Business Hours</h3>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                        <p>Saturday: 10:00 AM - 4:00 PM</p>
+                    </div>
                 </div>
             </div>
             <div class="contactForm">
-                <form>
+                <form id="contactForm">
                     <h2>Send Message</h2>
                     <div class="inputBox">
-                        <input type="text" name="" required>
+                        <input type="text" name="fullName" required>
                         <span>Full Name</span>
                     </div>
                     <div class="inputBox">
-                        <input type="text" name="" required>
+                        <input type="email" name="email" required>
                         <span>Email</span>
                     </div>
                     <div class="inputBox">
-                        <textarea required="required"></textarea>
-                        <span>Type your Message..</span>
+                        <input type="text" name="subject" required>
+                        <span>Subject</span>
                     </div>
                     <div class="inputBox">
-                        <input type="submit" name="" value="Send">
+                        <textarea name="message" required="required" rows="5"></textarea>
+                        <span>Type your Message...</span>
+                    </div>
+                    <div class="inputBox">
+                        <input type="submit" value="Send Message">
                     </div>
                 </form>
             </div>
-            </div>
         </div>
-    </section>   
+    </section>
+    
+    <footer>
+        <div>
+            <i class="fas fa-phone"></i>
+            <h3>Phone</h3>
+            <p>+216 20 714 934</p>
+        </div>
+        <div>
+            <i class="fas fa-envelope"></i>
+            <h3>Email</h3>
+            <p>shiny_pearl@gmail.com</p>
+        </div>
+        <div>
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Address</h3>
+            <p>Monastir, Tunisia</p>
+        </div>
+    </footer>
+
+    <script>
+        // Form validation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple validation - in a real application, you would send this data to a server
+            const formData = new FormData(this);
+            const name = formData.get('fullName');
+            const email = formData.get('email');
+            const subject = formData.get('subject');
+            const message = formData.get('message');
+            
+            if (name && email && subject && message) {
+                alert('Thank you for your message! We will get back to you soon.');
+                this.reset();
+                
+                // Reset the placeholder spans
+                const spans = document.querySelectorAll('.contactForm .inputBox span');
+                spans.forEach(span => {
+                    span.style.transform = '';
+                    span.style.fontSize = '16px';
+                    span.style.color = '#666';
+                });
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+        
+        // Add animation to form inputs
+        const inputs = document.querySelectorAll('.contactForm .inputBox input, .contactForm .inputBox textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentNode.querySelector('span').style.color = 'var(--primary-color)';
+            });
+            
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentNode.querySelector('span').style.color = '#666';
+                }
+            });
+        });
+    </script>
 </body>
 </html>
